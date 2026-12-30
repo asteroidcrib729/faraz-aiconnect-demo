@@ -1,12 +1,14 @@
 # Faraz Lab — AI Connect & Release-Readiness Hub
 
+**Live Demo:** [https://faraz-aiconnect-demo.vercel.app](https://faraz-aiconnect-demo.vercel.app)
+
 An interactive Next.js App Router application built with **`@tensorpass/aiconnect`** and a **stateless Streamable HTTP MCP server** (`/api/mcp`).
 
 Visitors bring their own AI account (via **AI Wallet** or **OpenRouter** sign-in) — zero server-side LLM API keys required.
 
 ## Highlights
 
-- **Official TensorPass SDK integration:** `@tensorpass/aiconnect` + `@tensorpass/aiconnect-react` (`^0.1.30`) with `<AiChatPanel />` wired directly to same-origin `/api/mcp`.
+- **Official TensorPass SDK integration:** `@tensorpass/aiconnect` + `@tensorpass/aiconnect-react` (`^0.1.30`) with `<AiChatInline />` (dark theme tokens) wired directly to same-origin `/api/mcp`.
 - **Two Read-Only MCP Tools (`app/api/mcp/route.ts`):**
   - `search_projects` — filters shipped engineering projects by `category`, `stack`, or free-text `query`.
   - `check_release_readiness` — looks up Release & QA readiness checks by `area` and `severity` (`blocker` / `recommended`).

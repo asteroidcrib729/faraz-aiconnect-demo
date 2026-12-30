@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AiConnect } from "@tensorpass/aiconnect";
-import { AiChatPanel, AiConnectProvider } from "@tensorpass/aiconnect-react";
+import { AiChatInline, AiConnectProvider } from "@tensorpass/aiconnect-react";
 import "@tensorpass/aiconnect-react/styles.css";
 import { chatPolicy } from "../lib/chatPolicy.ts";
 
@@ -19,13 +19,15 @@ export function AssistantPanel() {
   const [client] = useState(createClient);
 
   return (
-    <div className="aiconnect-shell overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900/70 shadow-2xl">
+    <div data-aic-theme="dark" className="aiconnect-shell overflow-hidden rounded-2xl shadow-2xl">
       <AiConnectProvider client={client} locale="en">
-        <AiChatPanel
+        <AiChatInline
           mcp="/api/mcp"
           system={chatPolicy.instructions}
           guards={chatPolicy}
           title="Faraz Lab Assistant"
+          intro="Ask about shipped projects or release/QA blocker checks. Powered by your own AI account."
+          placeholder="Ask about projects, stacks, or QA checks..."
           suggestions={chatPolicy.sampleQuestions}
           toolLabels={{
             search_projects: "Searching shipped projects",
